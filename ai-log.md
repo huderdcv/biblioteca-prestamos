@@ -30,6 +30,18 @@ Copia este bloque para cada entrada nueva:
 - **Decisión:** ajustado. Quité la descripción archivo por archivo, porque el agente la puede deducir leyendo el código. Agregué lo que no puede adivinar: que `catalogo.py` y `reporte.py` no se modifican, que los mensajes de error deben ser exactamente los del docstring y que nunca se cambia un test solo para que pase.
 - **Cómo lo verifiqué:** leí el archivo completo antes de guardarlo y comprobé que los comandos que menciona funcionan: `python -m pytest` pasa los tests que vienen con el proyecto y `python reporte.py` muestra la tabla.
 
+## Entradas del proyecto
+
+### Entrada 1
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** memoria del proyecto (`/init`)
+- **Prompt clave (literal):**
+  > /init
+- **Qué propuso el agente:** creó `AGENTS.md` con comandos, reglas del proyecto y una descripción archivo por archivo, además de contexto del laboratorio.
+- **Decisión:** ajustado. Eliminé las descripciones de archivos y los comentarios que solo sobrecargaban la ventana de contexto, y las instrucciones del laboratorio que no aportan al trabajo diario. Agregué una descripción real del proyecto y reemplacé la descripción del laboratorio por una explicación de qué trata la aplicación.
+- **Cómo lo verifiqué:** leí el `AGENTS.md` final y comprobé que los comandos documentados funcionan: `python -m pytest` pasa los 10 tests base y la selección de un test individual también pasa.
+
 ## Declaración de uso de IA
 
 Completa esta sección al final del examen:
