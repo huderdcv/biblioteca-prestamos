@@ -100,6 +100,10 @@ def test_dias_de_atraso_devuelto_un_dia_antes_es_0():
     assert dias_de_atraso(date(2026, 11, 10), date(2026, 11, 9)) == 0
 
 
+def test_dias_de_atraso_devuelto_un_dia_despues_es_1():
+    assert dias_de_atraso(date(2026, 11, 10), date(2026, 11, 11)) == 1
+
+
 def test_dias_de_atraso_devuelto_una_semana_antes_es_0():
     assert dias_de_atraso(date(2026, 11, 10), date(2026, 11, 3)) == 0
 
