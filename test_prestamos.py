@@ -9,7 +9,7 @@ from datetime import date
 
 import pytest
 
-from prestamos import devolver, dias_de_atraso, prestar
+from prestamos import calcular_multa, devolver, dias_de_atraso, prestar
 
 HOY = date(2026, 11, 2)
 
@@ -125,3 +125,41 @@ def test_devolver_ya_devuelto_da_error():
     with pytest.raises(ValueError, match="El préstamo 1 ya fue devuelto"):
         devolver(prestamos, 1, date(2026, 11, 10))
     assert prestamos[0]["devuelto"] == date(2026, 11, 5)
+
+
+def test_calcular_multa_cero_si_devuelto_a_tiempo():
+    p = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 3))
+    assert calcular_multa(p) == 0
+
+
+def test_calcular_multa_cero_si_devuelto_antes():
+    p = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 1))
+    assert calcular_multa(p) == 0
+
+
+def test_calcular_multa_un_dia_de_atraso():
+    p = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 4))
+    assert calcular_multa(p) == 50
+
+
+def test_calcular_multa_varios_dias():
+    p = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 8))
+    assert calcular_multa(p) == 250
+
+
+def test_calcular_multa_justo_bajo_el_tope():
+    p = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 22))
+    assert calcular_multa(p) == 950
+
+
+def test_calcular_multa_tope_1000():
+    p = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 23))
+    assert calcular_multa(p) == 1000
+    p2 = prestamo(2, "L2", "Carlos Huamán", devuelto=date(2026, 11, 24))
+    assert calcular_multa(p2) == 1000
+
+
+def test_calcular_multa_no_devuelto_da_error():
+    p = prestamo(7, "L7", "Ana Quispe")
+    with pytest.raises(ValueError, match="El préstamo 7 no ha sido devuelto"):
+        calcular_multa(p)
